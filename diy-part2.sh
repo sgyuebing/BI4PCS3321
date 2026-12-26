@@ -53,10 +53,10 @@ PY
 rm -f feeds/luci/modules/luci-mod-system/htdocs/luci-static/resources/view/system/plugins.js
 rm -f feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/diagnostics.js
 
+# 修复 host rust：预编译 LLVM 的 ci-artifacts 已 404，改为本地编译 LLVM
+RUST_MK=feeds/packages/lang/rust/Makefile
+if [ -f "$RUST_MK" ] && grep -q 'llvm.download-ci-llvm=true' "$RUST_MK"; then
+  sed -i 's|--set=llvm.download-ci-llvm=true|--set=llvm.download-ci-llvm=false|' "$RUST_MK"
 fi
 grep -n 'download-ci-llvm' "$RUST_MK" || true
-
-# 换 Rust 工具链：上游定期清理LLVM artifacts使得llvm.download-ci-llvm = true失败
-rm -rf feeds/packages/lang/rust && echo "Update rust latest version"
-git clone https://github.com/sbwml/packages_lang_rust feeds/packages/lang/rust
 
